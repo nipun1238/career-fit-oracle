@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- AI analysis runs in `src/lib/analyze.server.ts` via `@lovable.dev/ai-gateway` Responses with a strict JSON schema (`analysis-schema.ts`); model `openai/gpt-6.1-terra` because the workspace retention policy allows it.
+- Resume text is extracted in the browser (pdfjs-dist, mammoth) so files never leave the device; only text goes to the server function.
+- Analysis history lives in localStorage (`src/lib/history.ts`); no backend needed for a single-user demo.
+- Charts use Chart.js, loaded via `LazyCharts` behind ClientOnly to keep SSR safe.
